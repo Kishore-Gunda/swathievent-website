@@ -1,8 +1,10 @@
 <!DOCTYPE html>
+<!-- SwathiEvents website · Version 1.1 · 5 Dec 2026 · package links for Google Ads sitelinks -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="version" content="1.1">
 <title>SwathiEvents Hyderabad</title>
 <meta name="description" content="SwathiEvents – affordable wedding and party decoration in Hyderabad. Every package under ₹15,000.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,7 +116,7 @@ nav ul a{text-decoration:none;font-weight:600;padding:8px 0;display:inline-block
 .card .btn{align-self:flex-start;min-height:44px;font-size:16px;background:var(--soft);color:var(--ink)}
 .card .btn:hover{background:var(--mari)}
 .card.pop{border:2px solid var(--mari)}
-.card{overflow:hidden}.card .pic{margin:-22px -22px 8px}.card .pic svg{display:block;width:100%;height:auto}
+.card{overflow:hidden;scroll-margin-top:72px}.card .pic{margin:-22px -22px 8px}.card .pic svg{display:block;width:100%;height:auto}
 @media(max-width:700px){#packages .head{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="packages"><div class="wrap">
@@ -225,7 +227,7 @@ footer .logo{font-size:24px}
   <a class="logo" href="#top">Swathi<span>Events</span></a>
   <span>Wedding & party decoration · Hyderabad, Telangana</span>
   <span>+91 79894 79096 · www.swathievent.com</span>
-  <span>© <span id="yr"></span> SwathiEvents</span>
+  <span>© <span id="yr"></span> SwathiEvents · <span style="opacity:.6">v1.1</span></span>
 </div></footer>
 
 <script>
@@ -280,7 +282,8 @@ const PK=[
  ['Engagement stage','Nischitartham',11999,['Cloth drape backdrop with flower ring','Two decorated chairs for the couple','Garland strings and mango-leaf toran'],0,'engage'],
  ['Wedding & reception','Pelli · Reception',14999,['Cloth drape backdrop with garland strings','Banana plants, mango-leaf torans and kalash','Muggulu at the entrance','Small décor table with diyas'],0,'wedding']];
 const inr=n=>'₹'+n.toLocaleString('en-IN');
-$('pk').innerHTML=PK.map(([t,g,p,l,pop,sc])=>`<article class="card${pop?' pop':''}"><div class="pic">${SC[sc]()}</div><div class="top"><h3>${t}</h3><span class="tag">${g}</span></div><div class="price">from ${inr(p)}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#enquire" data-ev="${t}">Enquire</a></article>`).join('');
+const AID={bday:'birthday',anniv:'anniversary',seem:'baby-shower',haldi:'haldi-mehendi',engage:'engagement',wedding:'wedding'};
+$('pk').innerHTML=PK.map(([t,g,p,l,pop,sc])=>`<article class="card${pop?' pop':''}" id="${AID[sc]}"><div class="pic">${SC[sc]()}</div><div class="top"><h3>${t}</h3><span class="tag">${g}</span></div><div class="price">from ${inr(p)}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#enquire" data-ev="${t}">Enquire</a></article>`).join('');
 $('pk').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const m={'Birthday décor':'Birthday party','Anniversary / surprise':'Anniversary / surprise','Baby shower & naming':'Baby shower / naming ceremony','Haldi & Mehendi':'Haldi','Engagement stage':'Engagement','Wedding & reception':'Wedding / reception'}[b.dataset.ev];if(m)$('ev').value=m;});
 
 // Gallery tiles: Telugu-style décor illustrations
@@ -310,6 +313,8 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
  $('st2').textContent=ok?'We will call or WhatsApp you soon. For a faster reply, you can also send it on WhatsApp.':'Tap below to send it to us on WhatsApp, or copy it and message us.';
  if(ok){for(const id of ['nm','ph','gs','ar','ms','dt'])$(id).value='';}
  $('out').classList.add('show');$('out').scrollIntoView({block:'nearest',behavior:'smooth'});});
+// Jump to a package when the page is opened with a link like /#wedding
+if(location.hash.length>1){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)requestAnimationFrame(()=>t.scrollIntoView());}
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('cp').textContent='Copied';}catch(_){$('cp').textContent='Select the text above to copy';}setTimeout(()=>$('cp').textContent='Copy message',2500);});
 }
 </script>
